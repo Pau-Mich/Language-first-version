@@ -1,6 +1,6 @@
-Análisis del Proyecto Actual
+**Análisis del Proyecto Actual**
 1. Archivos que se están usando actualmente:
-✅ ACTIVOS (en uso):
+ACTIVOS (en uso):
 
 Token.java - Clase principal para tokens
 
@@ -14,7 +14,7 @@ Parser.java - Analizador sintáctico (parcialmente implementado)
 
 AstNode.java - Estructura para árbol sintáctico (parcial)
 
-❌ OBSOLETOS (no se usan en Main):
+OBSOLETOS (no se usan en Main):
 
 Token1.java - Versión antigua de Token (reemplazada por Token.java)
 
@@ -98,16 +98,15 @@ Implementaciones: Binary, Literal (faltan más)
 5. Alcance general del proyecto:
 Estás construiendo un intérprete/compilador para un lenguaje de notación prefija (como Lisp):
 
-✅ Fase 1: Lexer - Convierte texto en tokens (80% completo)
+Fase 1: Lexer - Convierte texto en tokens (80% completo)
 
-⏳ Fase 2: Parser - Convierte tokens en AST (10% completo)
+Fase 2: Parser - Convierte tokens en AST (10% completo)
 
-❌ Fase 3: Interpreter - Ejecuta el AST (0% completo)
+Fase 3: Interpreter - Ejecuta el AST (0% completo)
 
-❌ Fase 4: Features - Arreglos, condicionales, bucles (0% completo)
+Fase 4: Features - Arreglos, condicionales, bucles (0% completo)
 
 6. ¿Qué falta? (Prioridad descendente):
-🔥 CRÍTICO (para que funcione algo):
 
 Completar Parser.java:
 
@@ -155,7 +154,8 @@ private ParseError error(String message) {
     return new ParseError("Error en línea " + token.getLine() + 
                          ", columna " + token.getColumn() + ": " + message);
 }
-🚨 IMPORTANTE (correcciones en Lexer):
+
+IMPORTANTE (correcciones en Lexer):
 
 Corregir bug en operador de asignación (línea 120 en Lexer):
 
@@ -171,7 +171,7 @@ java
 static {
     keywords.put("and", TokenType.AND); // No solo "an"
 }
-📦 COMPLEMENTARIO (para completar funcionalidad):
+COMPLEMENTARIO (para completar funcionalidad):
 
 Clase Interpreter.java:
 
@@ -196,7 +196,9 @@ public class CompilerError extends Exception {
     private final int column;
     // constructor, getters, etc.
 }
-🧪 TESTING (para verificar):
+
+
+TESTING (para verificar):
 
 Pruebas unitarias:
 
@@ -208,18 +210,3 @@ public void testSimpleAddition() {
     assertEquals(5, tokens.size()); // Sin contar EOF
     assertEquals(TokenType.PLUS, tokens.get(1).getType());
 }
-
-7. Próximos pasos recomendados (orden):
-Corregir bug en Lexer (operador '=')
-
-Implementar Parser básico (expresiones aritméticas)
-
-Extender AstNode con más tipos de nodos
-
-Crear Interpreter simple para (+ 5 6)
-
-Añadir variables y asignación
-
-Implementar estructuras de control (if, while)
-
-El proyecto tiene buena base. Falta completar la conexión entre el análisis léxico (que ya funciona) y la ejecución (que no existe aún). ¡El parser es el puente crítico!
